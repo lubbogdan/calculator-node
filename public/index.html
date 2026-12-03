@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Калькулятор</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 420px; margin: 48px auto; padding: 0 16px; }
+        form { display: grid; gap: 12px; }
+        input, select, button { font-size: 1rem; padding: 8px; }
+        #result { margin-top: 16px; font-size: 1.25rem; font-weight: 600; }
+        .error { color: #b00020; }
+    </style>
+</head>
+<body>
+<h1>Калькулятор</h1>
+<form id="calc-form">
+    <input id="a" type="number" step="any" placeholder="Перше число" required>
+    <select id="op">
+        <option value="add">+ додати</option>
+        <option value="subtract">− відняти</option>
+        <option value="multiply">× помножити</option>
+        <option value="divide">÷ поділити</option>
+    </select>
+    <input id="b" type="number" step="any" placeholder="Друге число" required>
+    <button type="submit">Обчислити</button>
+</form>
+<div id="result"></div>
+
+<script>
+    document.getElementById('calc-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const params = new URLSearchParams({
+            op: document.getElementById('op').value,
+            a: document.getElementById('a').value,
+            b: document.getElementById('b').value
+        });
+        const output = document.getElementById('result');
+        const response = await fetch('/api/calc?' + params);
+        const data = await response.json();
+        if (response.ok) {
+            output.className = '';
+            output.textContent = 'Результат: ' + data.result;
+        } else {
+            output.className = 'error';
+            output.textContent = 'Помилка: ' + data.error;
+        }
+    });
+</script>
+</body>
+</html>
