@@ -16,7 +16,7 @@ app.get('/api/calc', (req, res) => {
   const { op, a, b } = req.query;
 
   if (op === undefined || a === undefined || b === undefined) {
-    return res.status(400).json({ error: 'Потрібні параметри op, a, b' });
+    return res.status(400).json({ error: 'Потрібні параметри  op, a, b' });
   }
 
   const x = Number(a);
