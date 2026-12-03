@@ -20,8 +20,9 @@ describe('GET /api/calc', () => {
   });
 
   it('невідома операція повертає 400', async () => {
+    
     const res = await request(app).get('/api/calc').query({ op: 'power', a: 2, b: 3 });
-    assert.equal(res.status, 400);
+    assert.equal(res.status, 400); 
   });
 
   it('відсутній параметр повертає 400', async () => {
